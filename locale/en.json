@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Whale ChatGPT limits widget",
+    "description": "Unofficial ChatGPT/Codex limits fork of dsh-whale-widget v0.5.1 by MeteorNOX (https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget); not an official release and not affiliated with MeteorNOX, DeepSeek or OpenAI. Keeps the whale, bubbles, menu, characters, sounds, permission/question/approval wait prompts, task-end reminders and desktop mode, while the first click shows local 5-hour and weekly limits. Reads only local Codex session snapshots, never login tokens, and sends no quota requests. Data is for reference only; OpenAI's official page prevails."
+  }
+}

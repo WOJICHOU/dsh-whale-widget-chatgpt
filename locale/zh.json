@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "小鲸鱼 ChatGPT 限额挂件",
+    "description": "本插件是基于 MeteorNOX 的 dsh-whale-widget v0.5.1（https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget）的非官方 ChatGPT/Codex 限额改版，不是原项目官方版本，与 MeteorNOX、DeepSeek、OpenAI 无隶属或官方关联。保留鲸鱼、气泡、菜单、角色、音效、权限/提问/授权等待、任务结束提醒和桌面模式，首次点击显示 5 小时与每周限额。额度只读取本机 Codex 会话的限额快照，不读取登录令牌、不发送额度查询请求；数据仅供参考，以 OpenAI 官方为准。"
+  }
+}

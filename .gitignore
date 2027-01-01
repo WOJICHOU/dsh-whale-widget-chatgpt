@@ -1,0 +1,16 @@
+node_modules/
+coverage/
+dist/
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 插件运行数据不在仓库中；它们存放在 $DSH_HOME/whale-widget/
+.dsh/
+whale-widget/
