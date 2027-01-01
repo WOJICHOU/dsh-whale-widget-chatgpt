@@ -247,7 +247,7 @@
             if (state.mods) return Promise.resolve(state.mods);
             if (state.modsPromise) return state.modsPromise;
             state.modsError = null;
-            state.modsPromise = loadScript(base + 'asset/whale-mods.js?v=0.5.1-chatgpt.8').then(function () {
+            state.modsPromise = loadScript(base + 'asset/whale-mods.js?v=0.5.1-chatgpt.9').then(function () {
               var factory = window.__DSHWhaleModsFactory;
               if (typeof factory !== 'function') throw new Error('whale-mods.js did not define window.__DSHWhaleModsFactory');
               var rt = factory({
@@ -299,25 +299,53 @@
               if (!el) return;
               hostElRef = el;
               var cancelled = false;
+              var healTimer = null;
 
-              loadScript(base + 'widget.js?v=0.5.1-chatgpt.8').then(function () {
+              function mountKernel() {
+                var kernel = window.__dshWhaleKernel;
+                if (!kernel || typeof kernel.mount !== 'function') return;
+                try {
+                  kernel.mount(el);
+                } catch (e) {
+                  try { console.error('[dsh-whale-widget] kernel mount failed:', e); } catch (e2) {}
+                }
+              }
+
+              /* Both whale packages use the same page-level kernel. If another
+               * instance unmounts it while our overlay is still alive, bring it
+               * back on our own host. This keeps the ChatGPT overlay working
+               * after the original plugin is toggled off. */
+              function watchKernel() {
+                if (healTimer !== null) return;
+                healTimer = window.setInterval(function () {
+                  if (cancelled || !state.active) return;
+                  var kernel = window.__dshWhaleKernel;
+                  if (!kernel || typeof kernel.isMounted !== 'function') return;
+                  var mounted = true;
+                  try { mounted = kernel.isMounted(); } catch (e) { return; }
+                  if (!mounted) mountKernel();
+                }, 1000);
+              }
+
+              loadScript(base + 'widget.js?v=0.5.1-chatgpt.9').then(function () {
                 if (cancelled || !state.active) return;
                 var kernel = window.__dshWhaleKernel;
                 if (!kernel || typeof kernel.mount !== 'function') {
                   try { console.warn('[dsh-whale-widget] kernel did not expose __dshWhaleKernel.mount'); } catch (e) {}
                   return;
                 }
-                try {
-                  kernel.mount(el);
-                } catch (e) {
-                  try { console.error('[dsh-whale-widget] kernel mount failed:', e); } catch (e2) {}
-                }
+                mountKernel();
+                watchKernel();
               }).catch(function (e) {
                 try { console.warn('[dsh-whale-widget] kernel script load failed:', e); } catch (e2) {}
               });
 
               return function () {
                 cancelled = true;
+                if (healTimer !== null) {
+                  try { window.clearInterval(healTimer); } catch (e) {}
+                  healTimer = null;
+                }
                 if (hostElRef === el) hostElRef = null;
                 try {
                   var kernel = window.__dshWhaleKernel;

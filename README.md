@@ -17,14 +17,14 @@
 | 基于版本 | `v0.5.1` |
 | 本仓库性质 | 非官方社区改版，保留原版署名与素材说明 |
 | 本改版包名 | `dsh-whale-widget-chatgpt` |
-| 当前版本 | `0.5.1-chatgpt.8` |
+| 当前版本 | `0.5.1-chatgpt.9` |
 
 > [!WARNING]
 > **免责声明：** 本项目与 MeteorNOX、DeepSeek、OpenAI 均无隶属、赞助、授权或官方关联。`dsh-whale-widget`、小鲸鱼角色、相关图片、音效与标识的权利归原作者及相应权利人所有；本仓库仅提供基于原版的非官方修改与 GPT/Codex 限额适配，不主张对原版素材拥有所有权。额度数据仅为本机 Codex 快照的参考展示，请以 OpenAI 官方页面为准。本改版按“现状”提供，不保证适用于所有 DSH/Codex 版本，也不对使用或无法使用造成的损失承担责任；原版许可证与素材许可范围以 [LICENSE](LICENSE)、[PROVENANCE.md](PROVENANCE.md) 和 [NOTICE.md](NOTICE.md) 为准。
 
 > **一句话介绍：** 原版 **dsh-whale-widget** 的 ChatGPT/Codex 限额改版：保留小鲸鱼、气泡、菜单、角色、音效、提醒、MOD 和桌面模式，把主要显示数据换成 ChatGPT 的 5 小时与每周限额。
 
-[![Version](https://img.shields.io/badge/version-0.5.1--chatgpt.8-2f6fed?style=flat-square)](package.json)
+[![Version](https://img.shields.io/badge/version-0.5.1--chatgpt.9-2f6fed?style=flat-square)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-219966?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/DeepSeek%20Harness-0.4.0--rc.2-4b5563?style=flat-square)](package.json)
 
@@ -52,6 +52,7 @@
 - **任务结束提示保留**：每轮结束时仍会触发气泡、任务结束音、桌面提醒和系统通知，内容改为 ChatGPT 限额摘要，不再显示 DeepSeek 金额。
 - 手手打字、桌面模式、音频律动三个原版 MOD 与桌面位置保存保留。
 - 继续使用 `$DSH_HOME/whale-widget/` 下的原版数据，升级后旧角色、音效、气泡与桌面位置可直接沿用。
+- **插件切换自愈**：原版与本插件共用页面级鲸鱼内核；如果内核被其他插件实例卸载，本插件会在约 1 秒内把它重新挂载到自己的容器。仍不建议同时启用两版，自愈只是误操作后的恢复保护。
 
 ## 数据从哪里来
 
@@ -123,7 +124,7 @@
 ## 常见问题
 
 **没看到小鲸鱼？**  
-先确认原版已停用、本插件已启用，并重新加载 DSH 页面。若原版处于桌面模式，检查桌面进程是否已启动。
+先确认原版 `dsh-whale-widget` 已停用、本插件已启用，并重新加载 DSH 页面。若曾误开原版后再停用，`0.5.1-chatgpt.9` 会在约 1 秒内自动重新挂载内核；如果仍未出现，把本插件的开关停用再启用一次，或重启 DSH。若原版处于桌面模式，检查桌面进程是否已启动。
 
 **显示「暂无记录」？**  
 先用本机 Codex 发起或完成一次对话，再回到菜单点「刷新」。插件不会向 ChatGPT 服务端发请求；它只读取 Codex 已写入本机的记录。
@@ -143,11 +144,11 @@ DeepSeek 专属的钱包、峰谷、校时、消费历史和 DSH token 统计不
 # 语法检查
 npm run check
 
-# 运行 7 项自动化测试
+# 运行 8 项自动化测试
 npm test
 ```
 
-测试覆盖：本机快照读取、跨文件取最新、大文件尾部读取、过期窗口、ChatGPT 额度计划转换、原版 UI 保留、权限/提问/授权等待与任务结束提示的接线、清单与语言资源。
+测试覆盖：本机快照读取、跨文件取最新、大文件尾部读取、过期窗口、ChatGPT 额度计划转换、原版 UI 保留、权限/提问/授权等待与任务结束提示的接线、插件切换后的内核自动重挂载、清单与语言资源。
 
 ### 目录结构
 
@@ -195,6 +196,7 @@ Original project: **dsh-whale-widget** by **MeteorNOX** — <https://github.com/
 - Reads only local Codex `rate_limits` snapshots; no tokens, API keys, or quota network requests.
 - First click shows remaining 5-hour percentage, reset countdown, and a weekly remaining progress bar.
 - Permission approvals, user questions, and task-end notifications remain active; task-end content now summarizes GPT limits instead of DeepSeek spend.
+- Since `0.5.1-chatgpt.9`, the ChatGPT overlay automatically remounts the shared page-level kernel if another plugin instance unmounts it (for example, after the original plugin is toggled off again).
 - Do not enable it together with `dsh-whale-widget`; both use the same routes and data directory.
 - Requires DeepSeek Harness `0.4.0-rc.2`-compatible profile and a local Codex installation. Tested on Windows DSH Desktop.
 - Code is MIT; asset licenses are described in [PROVENANCE.md](PROVENANCE.md). This is an unofficial community fork and is not affiliated with OpenAI or DeepSeek.

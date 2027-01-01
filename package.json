@@ -1,6 +1,6 @@
 {
   "name": "dsh-whale-widget-chatgpt",
-  "version": "0.5.1-chatgpt.8",
+  "version": "0.5.1-chatgpt.9",
   "private": true,
   "description": "基于 MeteorNOX 的 dsh-whale-widget v0.5.1 的非官方 ChatGPT/Codex 限额改版：保留鲸鱼、气泡、菜单、角色与桌面模式，显示 5 小时和每周限额。原作者 MeteorNOX，原版 https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget",
   "keywords": [
@@ -38,6 +38,8 @@
     "cordis.patch.yml",
     "README.md",
     "docs/chatgpt-bubble.png",
+    "docs/whale-preview.png",
+    "docs/readme/*.png",
     "PROVENANCE.md",
     "NOTICE.md",
     "MOD-API.md",

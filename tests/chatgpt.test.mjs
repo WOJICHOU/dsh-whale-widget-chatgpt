@@ -137,7 +137,7 @@ test('expired windows stop showing stale percentages', () => {
 test('manifest, client registration and locale metadata are namespaced for DSH', async () => {
   const manifest = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(manifest.name, 'dsh-whale-widget-chatgpt')
-  assert.equal(manifest.version, '0.5.1-chatgpt.8')
+  assert.equal(manifest.version, '0.5.1-chatgpt.9')
   assert.equal(manifest.private, true)
   assert.equal(manifest.exports['./client'], './assets/whale-client.js')
   assert.equal(manifest.engines.dsh, '^0.4.0-rc.2')
@@ -148,6 +148,11 @@ test('manifest, client registration and locale metadata are namespaced for DSH',
   assert.ok(clientEntry.includes("id: 'dsh-whale-widget-chatgpt'"))
   assert.ok(clientEntry.includes("name: 'dsh-whale-widget-chatgpt'"))
   assert.ok(clientEntry.includes("new URL('dsh-whale/', document.baseURI)"))
+  assert.ok(clientEntry.includes(`widget.js?v=${manifest.version}`))
+  assert.ok(clientEntry.includes(`asset/whale-mods.js?v=${manifest.version}`))
+
+  const hostEntry = await fs.readFile(new URL('../lib/index.js', import.meta.url), 'utf8')
+  assert.ok(hostEntry.includes(`const BUILD_VERSION = '${manifest.version}'`))
 
   const patch = await fs.readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
   assert.ok(patch.includes('id: dsh-whale-widget-chatgpt'))
@@ -158,6 +163,17 @@ test('manifest, client registration and locale metadata are namespaced for DSH',
     assert.match(locale.meta.title, /ChatGPT/)
     assert.match(locale.meta.description, /Codex/)
   }
+})
+
+test('client remounts the shared kernel if another package unmounts it', async () => {
+  const js = await fs.readFile(new URL('../assets/whale-client.js', import.meta.url), 'utf8')
+  assert.ok(js.includes('function watchKernel()'))
+  assert.ok(js.includes('function mountKernel()'))
+  assert.ok(js.includes("typeof kernel.isMounted !== 'function'"))
+  assert.ok(js.includes('if (!mounted) mountKernel()'))
+  assert.ok(js.includes('healTimer = window.setInterval('))
+  assert.ok(js.includes('window.clearInterval(healTimer)'))
+  assert.ok(js.includes('}, 1000)'))
 })
 
 test('the original UI is retained while its main data defaults to ChatGPT limits', async () => {
